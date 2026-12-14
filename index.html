@@ -114,7 +114,8 @@ aside{position:sticky;top:10px;height:calc(100vh - 20px);overflow-y:auto;backgro
 .dots{border-top:1px dashed var(--ink);margin:10px 8px}
 .rw,.prow,.more summary{transition:color .2s}
 .rw:hover,.prow:hover,.more summary:hover{color:var(--blue)}
-.rw[aria-expanded=true],.prow[aria-expanded=true],.more[open]>summary{color:var(--lila)}
+.rw[aria-expanded=true],.prow[aria-expanded=true]{color:var(--lila)}
+.more summary,.more[open]>summary{color:var(--blue)}
 .note{color:var(--mut);margin-top:24px;padding:0 8px}
 @media(max-width:860px){.thumb{display:none}.cols{display:none}.rw{grid-template-columns:minmax(0,1fr) 1.5em;padding:6px 8px;border-top:1px solid #ddd}.rw .c2{font-weight:500}.rw .c1,.rw .c3,.rw .c4{color:var(--mut);font-size:13px}.rw>.slot,.rw>.c1{grid-column:1}.rw i{grid-column:2;grid-row:1;opacity:1}.det{padding-left:8px}}
 
