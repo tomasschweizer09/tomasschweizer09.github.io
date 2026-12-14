@@ -103,7 +103,7 @@ aside{position:sticky;top:10px;height:calc(100vh - 20px);overflow-y:auto;backgro
 .cols{padding-bottom:4px}
 .rw{width:100%;background:none;border:0;text-align:left;cursor:pointer;padding-block:0}
 .rw:hover,.rw[aria-expanded=true]{background:var(--hov)}
-.rw i{font-style:normal;text-align:right;opacity:0;transition:opacity .25s,transform .35s}
+.rw i{font-style:normal;justify-self:end;align-self:center;display:block;width:1ch;line-height:1;text-align:center;transform-origin:50% 50%;opacity:0;transition:opacity .25s,transform .35s}
 .rw:hover i,.rw[aria-expanded=true] i{opacity:1}
 .rw[aria-expanded=true] i{transform:rotate(45deg)}
 .det{padding:10px 8px 18px calc((100% - 16px) * 1.1 / 7.7 + 20px);border-bottom:1px solid var(--ink);margin-bottom:6px}
