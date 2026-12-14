@@ -72,7 +72,7 @@ aside{position:sticky;top:10px;height:calc(100vh - 20px);overflow-y:auto;backgro
 .sec{padding:0 11px 80px;border-bottom:1px solid var(--ink)}
 .sec:last-of-type{border-bottom:0}
 .sh{font-weight:400;font-size:clamp(44px,4.8vw,76px);line-height:1.12;text-transform:uppercase;margin:0 0 0 -4px;letter-spacing:-.01em}
-.rule{border-bottom:1px solid var(--ink);padding:11px;margin-top:clamp(40px,6vw,86px)}
+.rule{padding:11px;margin-top:clamp(40px,6vw,86px)}
 
 /* home */
 .home{height:calc(100vh - 22px);min-height:420px;display:flex;flex-direction:column;align-items:center;padding:14px 11px 24px;border-bottom:1px solid var(--ink)}
@@ -125,7 +125,7 @@ aside{position:sticky;top:10px;height:calc(100vh - 20px);overflow-y:auto;backgro
 .prow i{font-style:normal;opacity:0;transition:opacity .25s,transform .35s;font-size:.8em}
 .prow:hover i,.prow[aria-expanded=true] i{opacity:1}
 .prow[aria-expanded=true] i{transform:rotate(90deg)}
-.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;padding:16px 0 28px;border-bottom:1px solid var(--ink);margin-bottom:8px}
+.pd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;padding:16px 0 28px;margin-bottom:8px}
 .pd[hidden]{display:none}
 .pd p{max-width:50ch}
 .pd .k{color:var(--mut)}
@@ -148,7 +148,7 @@ aside{position:sticky;top:10px;height:calc(100vh - 20px);overflow-y:auto;backgro
 svg text{font-family:"Roboto Mono",ui-monospace,monospace}
 
 /* programs */
-.progs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin:0 -11px}
+.progs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 -11px}
 .pc{padding:14px 12px 48px}
 .pc+.pc{border-left:1px solid var(--ink)}
 .pc h3{font-weight:400;font-size:30px;line-height:1;text-transform:uppercase;margin:0 0 clamp(60px,9vw,140px)}
@@ -171,7 +171,7 @@ td{padding:4px 12px 4px 0;vertical-align:top;border-top:1px solid #ddd}
 td:first-child{width:11em;color:var(--mut)}
 
 /* contact */
-.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--ink);margin:0 -11px}
+.contact{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin:0 -11px}
 .contact>div{padding:12px 16px 24px}
 .contact>div+div{border-left:1px solid var(--ink)}
 .kick{text-transform:uppercase;margin:0}
@@ -245,7 +245,7 @@ en:{lang:'en',nav:[['home','Home'],['about','About'],['work','Work'],['projects'
  projects:[
   {id:'huerta',n:'01_The Huerta App',k:'Personal project · 2026',p:['A sensor in my vegetable garden measures soil moisture, temperature and humidity.','A phone app adds the forecast and asks AI: water today, or wait for the rain?'],link:'Code on GitHub',
    more:[['How it works',['Sensor readings (soil moisture 0 to 4095, mapped to %) land in a Supabase table.','The app shows the latest reading, flags dry soil under 30%, and lists the last 20 readings.','Three-day forecast for Tigre from the Open-Meteo API.','"Riego IA": one tap sends readings + forecast to Google Gemini for a plain-language answer.']],['Stack',['React, TypeScript, Vite, Supabase, Open-Meteo, Gemini']]]},
-  {id:'thesis',n:'02_Predictive Model for Marketing Campaigns',k:'Industrial Engineering thesis · Universidad Austral · 2023',p:['Can we tell in advance which ad campaigns will pay off (ROAS 2.5 or more)?','A random forest in R got it right 86.8% of the time on new campaigns, versus 68% by guessing.'],
+  {id:'thesis',n:'02_Campaign Predictive Model',k:'Industrial Engineering thesis · Universidad Austral · 2023',p:['Can we tell in advance which ad campaigns will pay off (ROAS 2.5 or more)?','A random forest in R got it right 86.8% of the time on new campaigns, versus 68% by guessing.'],
 nums:[['Accuracy','86.8%'],['Kappa','0.68'],['Precision','86%'],['Recall','71%'],['Baseline','68%'],['Test campaigns','53'],['Trees','500']],
    more:[['Data',['Daily Google Ads, Facebook Ads and Google Analytics data (May 2022 to July 2023) plus a calendar of marketing events.','Alteryx workflow to join, deduplicate, standardize and encode; 34,500 daily rows into ~280 campaigns.','A strategy variable built from campaign naming conventions.']],['Model',['Random forest (R, caret + ranger, 500 trees) on 154 purchase and lead campaigns.','Seven predictors: cost, strategy, country, campaign type, platform, days running, event days.','Grid search with 5-fold cross-validation; tested on 53 new campaigns (Aug to Nov 2023): 86.8% accuracy, 86% precision, 71% recall.']],['Also',['Trend analysis in Python, exploration in R, a three-page Power BI dashboard. Team of three.']]]}],
  svc:[
@@ -275,7 +275,7 @@ es:{lang:'es',nav:[['home','Inicio'],['about','Sobre mí'],['work','Experiencia'
  projects:[
   {id:'huerta',n:'01_The Huerta App',k:'Proyecto personal · 2026',p:['Un sensor en mi huerta mide la humedad del suelo, la temperatura y la humedad del aire.','Una app suma el pronóstico y le pregunta a la IA: ¿riego hoy o espero la lluvia?'],link:'Código en GitHub',
    more:[['Cómo funciona',['Las lecturas del sensor (humedad del suelo de 0 a 4095, pasada a %) llegan a una tabla de Supabase.','La app muestra la última lectura, marca el suelo seco por debajo del 30% y lista las últimas 20 lecturas.','Pronóstico de tres días para Tigre desde la API de Open-Meteo.','"Riego IA": con un toque envía lecturas + pronóstico a Google Gemini y responde en lenguaje simple.']],['Stack',['React, TypeScript, Vite, Supabase, Open-Meteo, Gemini']]]},
-  {id:'thesis',n:'02_Modelo predictivo para campañas de marketing',k:'Tesis de Ingeniería Industrial · Universidad Austral · 2023',p:['¿Se puede saber de antemano qué campañas van a rendir (ROAS de 2,5 o más)?','Un random forest en R acertó el 86,8% de las veces con campañas nuevas, contra 68% adivinando.'],
+  {id:'thesis',n:'02_Modelo predictivo de campañas',k:'Tesis de Ingeniería Industrial · Universidad Austral · 2023',p:['¿Se puede saber de antemano qué campañas van a rendir (ROAS de 2,5 o más)?','Un random forest en R acertó el 86,8% de las veces con campañas nuevas, contra 68% adivinando.'],
 nums:[['Exactitud','86,8%'],['Kappa','0,68'],['Precisión','86%'],['Recall','71%'],['Línea base','68%'],['Campañas de prueba','53'],['Árboles','500']],
    more:[['Datos',['Datos diarios de Google Ads, Facebook Ads y Google Analytics (mayo 2022 a julio 2023) más un calendario de eventos de marketing.','Flujo en Alteryx para unir, deduplicar, estandarizar y codificar; 34.500 filas diarias en ~280 campañas.','Una variable de estrategia armada a partir de la nomenclatura de campañas.']],['Modelo',['Random forest (R, caret + ranger, 500 árboles) con 154 campañas de compra y leads.','Siete predictores: costo, estrategia, país, tipo de campaña, plataforma, días activa, días de evento.','Grid search con validación cruzada de 5 particiones; probado con 53 campañas nuevas (ago a nov 2023): 86,8% de exactitud, 86% de precisión, 71% de recall.']],['Además',['Análisis de tendencias en Python, exploración en R y un dashboard de Power BI de tres páginas. Equipo de tres.']]]}],
  svc:[
