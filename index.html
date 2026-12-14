@@ -99,7 +99,7 @@ aside{position:sticky;top:10px;height:calc(100vh - 20px);overflow-y:auto;backgro
 .thumb svg{width:150px;height:150px;transition:opacity .25s}
 .thumb figcaption{position:absolute;left:10px;bottom:8px;font-size:12px;color:var(--mut)}
 .list{flex:1}
-.cols,.rw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.8fr) minmax(0,1.5fr) minmax(0,1.4fr) 2em;gap:0 12px;padding:0 8px}
+.cols,.rw{display:grid;grid-template-columns:minmax(10ch,.8fr) minmax(30ch,2fr) minmax(22ch,1.5fr) minmax(20ch,1.3fr) 2em;gap:0 12px;padding:0 8px}
 .cols{padding-bottom:4px}
 .rw{width:100%;background:none;border:0;text-align:left;cursor:pointer;padding-block:0}
 .rw:hover,.rw[aria-expanded=true]{background:var(--hov)}
@@ -111,6 +111,8 @@ aside{position:sticky;top:10px;height:calc(100vh - 20px);overflow-y:auto;backgro
 .det ul{margin:0;padding-left:1.1em}
 .det li{margin:.25em 0}
 .det .k{color:var(--mut);margin-bottom:6px}
+.slot{white-space:nowrap}
+@media(max-width:1400px){.thumb{display:none}}
 .dots{border-top:1px dashed var(--ink);margin:10px 8px}
 .rw,.prow,.more summary{transition:color .2s}
 .rw:hover,.prow:hover,.more summary:hover{color:var(--blue)}
@@ -237,11 +239,11 @@ en:{lang:'en',nav:[['home','Home'],['about','About'],['work','Work'],['projects'
  jobs:[
   ['2025-Present','Data & ETL Manager','ABN Digital','Data engineering','data','Leading the data team and the warehouse.',["Built and run ETL pipelines that bring 40+ sources into one BigQuery table of 166M+ rows.","Own the data for 9+ clients, including two of the agency's largest, about $500K a year in media spend.","Lead two direct reports; wrote the onboarding program and train every new hire.","Automated close to 600 hours of manual work a year, including an AI Slack assistant for HR."]],
   ['2024','Data Consultant','McKinsey & Company','Consulting','consult','Four-month secondment in Mexico.',["Digital transformation project for an educational institution in Mexico, working with a McKinsey & Company team.","Process mapping and initiative prioritization with the client's leadership.","Owned strategy and execution of a ~$100K USD (MXN 1.7M) digital campaign."]],
-  ['2023-2025','Data, Reporting & Automations','ABN Digital','Automation','auto','Replaced spreadsheets with a real warehouse.',["Designed the BigQuery warehouse that replaced a fully spreadsheet-based reporting process (Airbyte, Terraform, custom APIs).","Standardized metric definitions and documentation across teams.","Automated manual work with Apps Script, SQL and n8n; fixed a client API broken for months in one afternoon."]],
+  ['2023-2025','Data & Automations Specialist','ABN Digital','Automation','auto','Data, Reporting & Automations Specialist. Replaced spreadsheets with a real warehouse.',["Designed the BigQuery warehouse that replaced a fully spreadsheet-based reporting process (Airbyte, Terraform, custom APIs).","Standardized metric definitions and documentation across teams.","Automated manual work with Apps Script, SQL and n8n; fixed a client API broken for months in one afternoon."]],
   ['2023','Marketing Data Analyst','ABN Digital','Paid media','media','Where it started: campaign reporting.',["Analyzed paid media for clients like Elevva and Sofía Sarkany (~$5K USD a month).","Built dashboards and presented results to clients every two weeks.","Google Ads, Meta, TikTok, GA4, Mixpanel, HubSpot."]],
-  ['2022','BI Analyst Trainee','WePlan','Business intelligence','bi','First data job: dashboards for public policy.',["Designed the data architecture for a government dashboard on bike-share use and metered parking.","Built the reports in MicroStrategy; certified in Data Architecture and Reporting Analytics."]],
+  ['2022','BI Analyst Trainee','WePlan','BI','bi','Business intelligence. First data job: dashboards for public policy.',["Designed the data architecture for a government dashboard on bike-share use and metered parking.","Built the reports in MicroStrategy; certified in Data Architecture and Reporting Analytics."]],
   ['2023-Present','Guest Instructor','Universidad Austral','Teaching','teach','Excel/Sheets and AI workshop.',["Designed and teach a course on advanced Sheets/Excel, Looker Studio dashboards and AI tools for Industrial Engineering students.","Grading and final project evaluation."]],
-  ['2026','AI Instructor','Fundación María de Guadalupe','Teaching','teach','AI fundamentals for the community.',["Taught AI fundamentals classes for the foundation's community education programs."]]
+  ['2026','AI Instructor','F. María de Guadalupe','Teaching','teach','Fundación María de Guadalupe. AI fundamentals for the community.',["Taught AI fundamentals classes for the foundation's community education programs."]]
  ],
  workNote:'Clients include Galicia, Universidad Siglo 21, Cocos Capital, Rappi, Mostaza, Bonoxs and Elevva. Click a row for details.',
  projects:[
@@ -267,11 +269,11 @@ es:{lang:'es',nav:[['home','Inicio'],['about','Sobre mí'],['work','Experiencia'
  jobs:[
   ['2025-Hoy','Data & ETL Manager','ABN Digital','Ingeniería de datos','data','Lidero el equipo de datos y el warehouse.',['Construyo y opero pipelines ETL que integran más de 40 fuentes en una tabla de BigQuery de más de 166M de filas.','Soy responsable de los datos de más de 9 clientes, incluidos dos de los más grandes de la agencia: unos US$500K al año en medios.','Lidero dos reportes directos; escribí el onboarding y capacito a cada nueva incorporación.','Automaticé cerca de 600 horas de trabajo manual por año, incluido un asistente de IA en Slack para RR. HH.']],
   ['2024','Data Consultant','McKinsey & Company','Consultoría','consult','Asignación de cuatro meses en México.',['Proyecto de transformación digital para una institución educativa en México, junto a un equipo de McKinsey & Company.','Mapeo de procesos y priorización de iniciativas con la dirección del cliente.','Estrategia y ejecución de una campaña digital de ~US$100K (MXN 1,7M).']],
-  ['2023-2025','Data, Reporting & Automations','ABN Digital','Automatización','auto','Reemplacé planillas por un warehouse real.',['Diseñé el warehouse en BigQuery que reemplazó un proceso de reportes hecho en planillas (Airbyte, Terraform, APIs propias).','Estandaricé definiciones de métricas y documentación entre equipos.','Automaticé trabajo manual con Apps Script, SQL y n8n; arreglé en una tarde una API rota hacía meses.']],
+  ['2023-2025','Data & Automations Specialist','ABN Digital','Automatización','auto','Data, Reporting & Automations Specialist. Reemplacé planillas por un warehouse real.',['Diseñé el warehouse en BigQuery que reemplazó un proceso de reportes hecho en planillas (Airbyte, Terraform, APIs propias).','Estandaricé definiciones de métricas y documentación entre equipos.','Automaticé trabajo manual con Apps Script, SQL y n8n; arreglé en una tarde una API rota hacía meses.']],
   ['2023','Marketing Data Analyst','ABN Digital','Paid media','media','Donde empezó todo: reportes de campañas.',['Analicé paid media para clientes como Elevva y Sofía Sarkany (~US$5K por mes).','Armé dashboards y presenté resultados a clientes cada dos semanas.','Google Ads, Meta, TikTok, GA4, Mixpanel, HubSpot.']],
-  ['2022','BI Analyst Trainee','WePlan','Business intelligence','bi','Primer trabajo en datos: dashboards para políticas públicas.',['Diseñé la arquitectura de datos de un dashboard de gobierno sobre bicicletas compartidas y estacionamiento medido.','Armé los reportes en MicroStrategy; me certifiqué en Data Architecture y Reporting Analytics.']],
+  ['2022','BI Analyst Trainee','WePlan','BI','bi','Business intelligence. Primer trabajo en datos: dashboards para políticas públicas.',['Diseñé la arquitectura de datos de un dashboard de gobierno sobre bicicletas compartidas y estacionamiento medido.','Armé los reportes en MicroStrategy; me certifiqué en Data Architecture y Reporting Analytics.']],
   ['2023-Hoy','Profesor invitado','Universidad Austral','Docencia','teach','Taller de Excel/Sheets e IA.',['Diseñé y dicto un curso de Sheets/Excel avanzado, dashboards en Looker Studio y herramientas de IA para Ingeniería Industrial.','Corrección y evaluación de proyectos finales.']],
-  ['2026','Profesor de IA','Fundación María de Guadalupe','Docencia','teach','Fundamentos de IA para la comunidad.',['Di clases de fundamentos de IA para los programas de educación comunitaria de la fundación.']]
+  ['2026','Profesor de IA','F. María de Guadalupe','Docencia','teach','Fundación María de Guadalupe. Fundamentos de IA para la comunidad.',['Di clases de fundamentos de IA para los programas de educación comunitaria de la fundación.']]
  ],
  workNote:'Clientes: Galicia, Universidad Siglo 21, Cocos Capital, Rappi, Mostaza, Bonoxs y Elevva, entre otros. Hacé clic en una fila para ver más.',
  projects:[
