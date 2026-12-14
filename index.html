@@ -335,6 +335,7 @@ function render(){
 
 function setThumb(i){const j=L.jobs[i],t=$('thumb');t.firstElementChild.outerHTML=ico(j[4]);$('tcap').textContent=j[3]}
 function wire(){
+ document.querySelectorAll('a[href^="http"],a[href="cv.pdf"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('download')});
  document.querySelectorAll('.rw').forEach(b=>{
   const i=+b.dataset.j;
   b.addEventListener('mouseenter',()=>setThumb(i));
