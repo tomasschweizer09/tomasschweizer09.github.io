@@ -119,7 +119,7 @@ aside{position:sticky;top:10px;height:calc(100vh - 20px);overflow-y:auto;backgro
 .rw[aria-expanded=true],.prow[aria-expanded=true]{color:var(--lila)}
 .more summary{color:var(--blue)}
 .more[open]>summary{color:var(--lila)}
-.note{color:var(--mut);margin-top:24px;padding:0 8px}
+.note{color:var(--mut);margin-top:24px;padding:0 8px}.note.wn{margin:0 0 18px}
 @media(max-width:860px){.thumb{display:none}.cols{display:none}.rw{grid-template-columns:minmax(0,1fr) 1.5em;padding:6px 8px;border-top:1px solid #ddd}.rw .c2{font-weight:500}.rw .c1,.rw .c3,.rw .c4{color:var(--mut);font-size:13px}.rw>.slot,.rw>.c1{grid-column:1}.rw i{grid-column:2;grid-row:1;opacity:1}.det{padding-left:8px}}
 
 /* projects (index list) */
@@ -323,9 +323,9 @@ function render(){
  `<section id="home" class="home"><p class="tl">${L.tl}</p><div class="hb"><h1><span class="l"><span>${L.h1[0]}</span></span><span class="l"><span>${L.h1[1]}</span></span></h1><p class="sub">${L.sub}</p></div></section>`+
  `<section id="about" class="sec">${head('about')}<div class="about"><div class="cp">${L.about.map(p=>`<p>${p}</p>`).join('')}<p><a class="u" href="cv.pdf" download="Tomas-Schweizer-CV.pdf">${L.cv} ↓</a></p><details class="more"><summary>${L.more}</summary><div><table><tbody>${L.kv.map(k=>`<tr><td>${k[0]}</td><td>${k[1]}</td></tr>`).join('')}</tbody></table></div></details></div><div class="facts">${L.facts.map(f=>`<div><b>${f[0]}</b><span>${f[1]}</span></div>`).join('')}</div></div></section>`+
  `<section id="work" class="sec">${head('work')}<div class="board"><figure class="thumb" id="thumb">${ico(J[4])}<figcaption id="tcap">${J[3]}</figcaption></figure><div class="list">
+   <p class="note wn">${L.workNote}</p>
    <div class="cols">${L.cols.map(c=>`<span>${c}</span>`).join('')}<span></span></div>
-   ${L.jobs.map((j,i)=>`${j[3]==='Teaching'||j[3]==='Docencia'?(L.jobs[i-1][3]===j[3]?'':'<div class="dots" role="separator"></div>'):''}<button class="rw" type="button" data-j="${i}" aria-expanded="${openJob===i}" aria-controls="jd-${i}">${slot(j[0],'c1')}${slot(j[1],'c2')}${slot(j[2],'c3')}${slot(j[3],'c4')}<i aria-hidden="true">+</i></button><div class="det" id="jd-${i}"${openJob===i?'':' hidden'}><p class="k">${j[5]}</p>${li(j[6])}</div>`).join('')}
-   <p class="note">${L.workNote}</p></div></div></section>`+
+   ${L.jobs.map((j,i)=>`<button class="rw" type="button" data-j="${i}" aria-expanded="${openJob===i}" aria-controls="jd-${i}">${slot(j[0],'c1')}${slot(j[1],'c2')}${slot(j[2],'c3')}${slot(j[3],'c4')}<i aria-hidden="true">+</i></button><div class="det" id="jd-${i}"${openJob===i?'':' hidden'}><p class="k">${j[5]}</p>${li(j[6])}</div>`).join('')}</div></div></section>`+
  `<section id="projects" class="sec">${head('projects')}<div class="plist">${L.projects.map(p=>`<button class="prow" type="button" data-p="${p.id}" aria-expanded="${!!openProj[p.id]}" aria-controls="pd-${p.id}"><span>${p.n}</span><i aria-hidden="true">↗</i></button><div class="pd" id="pd-${p.id}"${openProj[p.id]?'':' hidden'}><div><p class="k">${p.k}</p>${p.p.map(x=>`<p>${x}</p>`).join('')}${p.link?`<p><a class="u" href="${REPO}">${p.link} ↗</a></p>`:''}${more(L.more,p.more)}</div><div>${p.id==='huerta'?huertaSVG(L.d):`<div class="fz">${forestSVG(L.d).replace('<svg ','<svg class="sm" ')}<div class="nums">${p.nums.map(n=>`<div><span>${n[0]}</span><b>${n[1]}</b></div>`).join('')}</div></div>`}</div></div>`).join('')}</div></section>`+
  `<section id="services" class="sec" style="padding-bottom:0">${head('services')}<div class="progs" style="margin-top:0">${L.svc.map(s=>`<div class="pc"><h3>${s.h}</h3><div class="cp"><p>${s.c}</p><div class="tl"><b>TLDR;</b>${s.t}</div>${more(L.more,s.more)}</div></div>`).join('')}</div></section>`+
  `<section id="contact" class="sec" style="padding-bottom:0">${head('contact')}<div class="contact">
