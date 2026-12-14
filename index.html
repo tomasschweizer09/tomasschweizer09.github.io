@@ -228,7 +228,7 @@ const ICON={
 const ico=k=>`<svg viewBox="0 0 160 160" fill="none" stroke="#000" stroke-width="1.5" aria-hidden="true">${ICON[k]}</svg>`;
 
 const T={
-en:{lang:'en',nav:[['home','Home'],['about','About'],['work','Work'],['projects','Projects'],['services','Services'],['contact','Contact']],
+en:{lang:'en',nav:[['home','Home'],['about','About'],['work','Work'],['projects','Own projects'],['services','Services'],['contact','Contact']],
  tl:'Turning messy data into decisions.',h1:['Tomás','Schweizer'],sub:'Data engineer · Martech · Automation<br>Buenos Aires, Argentina',
  meta:[['Contact',[['#contact','Inquiry'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Social',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Lang',null]],
  cols:['Date:','Role:','Company:','Category:'],
@@ -245,7 +245,7 @@ en:{lang:'en',nav:[['home','Home'],['about','About'],['work','Work'],['projects'
  projects:[
   {id:'huerta',n:'01_The Huerta App',k:'Personal project · 2026',p:['A sensor in my vegetable garden measures soil moisture, temperature and humidity.','A phone app adds the forecast and asks AI: water today, or wait for the rain?'],link:'Code on GitHub',
    more:[['How it works',['Sensor readings (soil moisture 0 to 4095, mapped to %) land in a Supabase table.','The app shows the latest reading, flags dry soil under 30%, and lists the last 20 readings.','Three-day forecast for Tigre from the Open-Meteo API.','"Riego IA": one tap sends readings + forecast to Google Gemini for a plain-language answer.']],['Stack',['React, TypeScript, Vite, Supabase, Open-Meteo, Gemini']]]},
-  {id:'thesis',n:'02_Thesis',k:'Industrial Engineering thesis · Universidad Austral · 2023',p:['Can we tell in advance which ad campaigns will pay off (ROAS 2.5 or more)?','A random forest in R got it right 86.8% of the time on new campaigns, versus 68% by guessing.'],
+  {id:'thesis',n:'02_Predictive Model for Marketing Campaigns',k:'Industrial Engineering thesis · Universidad Austral · 2023',p:['Can we tell in advance which ad campaigns will pay off (ROAS 2.5 or more)?','A random forest in R got it right 86.8% of the time on new campaigns, versus 68% by guessing.'],
 nums:[['Accuracy','86.8%'],['Kappa','0.68'],['Precision','86%'],['Recall','71%'],['Baseline','68%'],['Test campaigns','53'],['Trees','500']],
    more:[['Data',['Daily Google Ads, Facebook Ads and Google Analytics data (May 2022 to July 2023) plus a calendar of marketing events.','Alteryx workflow to join, deduplicate, standardize and encode; 34,500 daily rows into ~280 campaigns.','A strategy variable built from campaign naming conventions.']],['Model',['Random forest (R, caret + ranger, 500 trees) on 154 purchase and lead campaigns.','Seven predictors: cost, strategy, country, campaign type, platform, days running, event days.','Grid search with 5-fold cross-validation; tested on 53 new campaigns (Aug to Nov 2023): 86.8% accuracy, 86% precision, 71% recall.']],['Also',['Trend analysis in Python, exploration in R, a three-page Power BI dashboard. Team of three.']]]}],
  svc:[
@@ -258,7 +258,7 @@ nums:[['Accuracy','86.8%'],['Kappa','0.68'],['Precision','86%'],['Recall','71%']
  office:'Base',inquire:'Inquire',base1:'Offline:\nBuenos Aires, Argentina',base2:'Online:',area:'Area of Interest:',ints:['Automation','AI','Martech','Full-time role'],det:'Details:',ph:['Name','Company Name','Email Address','Notes (Optional)'],send:'Submit Form',
  subj:n=>'Website inquiry from '+n,lines:['Name','Company','Email','Interested in'],done:'Your email app should open with the message ready. If not, write to '+EMAIL+'.',mlang:'ES',menu:'Menu',
  d:{sensor:'Soil sensor',db:'Supabase',app:'Phone app',wx:'Weather API',ai:'Gemini AI',out:'Water or wait',trees:['Tree 1','Tree 2','Tree 500'],vote:'Vote',yes:'Hits ROAS 2.5',no:'Misses',data:'Campaign data'}},
-es:{lang:'es',nav:[['home','Inicio'],['about','Sobre mí'],['work','Experiencia'],['projects','Proyectos'],['services','Servicios'],['contact','Contacto']],
+es:{lang:'es',nav:[['home','Inicio'],['about','Sobre mí'],['work','Experiencia'],['projects','Proyectos propios'],['services','Servicios'],['contact','Contacto']],
  tl:'Convierto datos desordenados en decisiones.',h1:['Tomás','Schweizer'],sub:'Ingeniero de datos · Martech · Automatización<br>Buenos Aires, Argentina',
  meta:[['Contacto',[['#contact','Consultas'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Redes',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Idioma',null]],
  cols:['Fecha:','Rol:','Empresa:','Área:'],
@@ -275,7 +275,7 @@ es:{lang:'es',nav:[['home','Inicio'],['about','Sobre mí'],['work','Experiencia'
  projects:[
   {id:'huerta',n:'01_The Huerta App',k:'Proyecto personal · 2026',p:['Un sensor en mi huerta mide la humedad del suelo, la temperatura y la humedad del aire.','Una app suma el pronóstico y le pregunta a la IA: ¿riego hoy o espero la lluvia?'],link:'Código en GitHub',
    more:[['Cómo funciona',['Las lecturas del sensor (humedad del suelo de 0 a 4095, pasada a %) llegan a una tabla de Supabase.','La app muestra la última lectura, marca el suelo seco por debajo del 30% y lista las últimas 20 lecturas.','Pronóstico de tres días para Tigre desde la API de Open-Meteo.','"Riego IA": con un toque envía lecturas + pronóstico a Google Gemini y responde en lenguaje simple.']],['Stack',['React, TypeScript, Vite, Supabase, Open-Meteo, Gemini']]]},
-  {id:'thesis',n:'02_Tesis',k:'Tesis de Ingeniería Industrial · Universidad Austral · 2023',p:['¿Se puede saber de antemano qué campañas van a rendir (ROAS de 2,5 o más)?','Un random forest en R acertó el 86,8% de las veces con campañas nuevas, contra 68% adivinando.'],
+  {id:'thesis',n:'02_Modelo predictivo para campañas de marketing',k:'Tesis de Ingeniería Industrial · Universidad Austral · 2023',p:['¿Se puede saber de antemano qué campañas van a rendir (ROAS de 2,5 o más)?','Un random forest en R acertó el 86,8% de las veces con campañas nuevas, contra 68% adivinando.'],
 nums:[['Exactitud','86,8%'],['Kappa','0,68'],['Precisión','86%'],['Recall','71%'],['Línea base','68%'],['Campañas de prueba','53'],['Árboles','500']],
    more:[['Datos',['Datos diarios de Google Ads, Facebook Ads y Google Analytics (mayo 2022 a julio 2023) más un calendario de eventos de marketing.','Flujo en Alteryx para unir, deduplicar, estandarizar y codificar; 34.500 filas diarias en ~280 campañas.','Una variable de estrategia armada a partir de la nomenclatura de campañas.']],['Modelo',['Random forest (R, caret + ranger, 500 árboles) con 154 campañas de compra y leads.','Siete predictores: costo, estrategia, país, tipo de campaña, plataforma, días activa, días de evento.','Grid search con validación cruzada de 5 particiones; probado con 53 campañas nuevas (ago a nov 2023): 86,8% de exactitud, 86% de precisión, 71% de recall.']],['Además',['Análisis de tendencias en Python, exploración en R y un dashboard de Power BI de tres páginas. Equipo de tres.']]]}],
  svc:[
