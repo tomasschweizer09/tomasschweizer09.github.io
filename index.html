@@ -309,7 +309,7 @@ const $=id=>document.getElementById(id);
 const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 const more=(lab,groups)=>`<details class="more"><summary>${lab}</summary><div>${groups.map(g=>`<h5>${g[0]}</h5>${li(g[1])}`).join('')}</div></details>`;
 const slot=(t,c)=>`<span class="slot ${c}"><span>${t}</span><span aria-hidden="true">${t}</span></span>`;
-let L,lang='en',openJob=1,openProj={huerta:true,thesis:true};
+let L,lang='en',openJob=null,openProj={};
 
 function render(){
  document.documentElement.lang=L.lang;
