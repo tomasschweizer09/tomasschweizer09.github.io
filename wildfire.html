@@ -224,18 +224,17 @@ main{min-height:calc(100vh - 20px);display:flex;flex-direction:column}
 .panel img{display:block;max-width:100%;height:auto}
 .panel figcaption{font-size:11px;color:var(--mut);margin-top:6px}
 /* about tab: text and dot drawings, swapping sides on each row */
-#p-about{padding-top:44px}
+#p-about .by{max-width:none;margin:0 0 26px;font-size:11px;color:var(--mut)}
 #p-about .ab{max-width:940px;margin:0 auto 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(40px,6vw,96px);align-items:center}
-#p-about .ab:last-child{margin-bottom:20px}
+#p-about .ab:last-of-type{margin-bottom:20px}
 #p-about .ab p{margin:0;max-width:48ch}
 html[lang=en] #p-about [lang=es],html[lang=es] #p-about [lang=en]{display:none}
 #p-about canvas{display:block;width:100%;aspect-ratio:10/7}
-#p-about .ab:nth-child(even){grid-template-columns:minmax(0,440px) minmax(0,1fr)}
-#p-about .ab:nth-child(even) p{order:2}
+#p-about .ab:nth-of-type(even){grid-template-columns:minmax(0,440px) minmax(0,1fr)}
+#p-about .ab:nth-of-type(even) p{order:2}
 @media(max-width:760px){
- #p-about{padding-top:24px}
- #p-about .ab,#p-about .ab:nth-child(even){grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:48px}
- #p-about .ab:nth-child(even) p{order:0}
+ #p-about .ab,#p-about .ab:nth-of-type(even){grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:48px}
+ #p-about .ab:nth-of-type(even) p{order:0}
  #p-about canvas{max-width:340px;margin:0 auto}
 }
 /* live tab */
@@ -293,6 +292,7 @@ html[lang=en] #p-about [lang=es],html[lang=es] #p-about [lang=en]{display:none}
 
    <!-- ===== ABOUT: each row has its text in English and Spanish; the drawings are in the script at the end ===== -->
    <section class="panel" role="tabpanel" id="p-about" aria-labelledby="t-about" tabindex="0">
+    <p class="by"><span lang="en">Written by a human, edited and translated with AI</span><span lang="es">Escrito por un humano, corregido con IA</span></p>
     <div class="ab"><p><span lang="en">Inspired by organizations like NASA and Satellites on Fire, I set out to build a model that detects wildfires. Why? The answer is, why not?</span><span lang="es">Inspirado en organizaciones como la NASA y Satellites on Fire, salí a armar un modelo que detecta incendios forestales. ¿Por qué? La respuesta es, ¿por qué no?</span></p><canvas data-art="sat" role="img" data-en="Dot drawing: a satellite looking at a wildfire on the Earth" data-es="Dibujo en puntos: un satélite mira un incendio sobre la Tierra"></canvas></div>
     <div class="ab"><p><span lang="en">I have always cared about the environment, and at university I discovered the world of machine learning and predictive models. So much so that my own thesis was based on a predictive model.</span><span lang="es">Siempre me gustó lo ambiental, y en la facultad descubrí el mundo del machine learning y modelos predictivos. Tanto así, que mismo mi tesis se basó en un modelo predictivo.</span></p><canvas data-art="tree" role="img" data-en="Dot drawing: a tree shaped like a decision tree" data-es="Dibujo en puntos: un árbol con forma de árbol de decisión"></canvas></div>
     <div class="ab"><p><span lang="en">Bringing technology and innovation into the real world, and in this case into nature, has always been a strong interest of mine, a passion if you will. I am not looking to turn this into a company, or into a product for real emergencies, although I would love to work on something like this.</span><span lang="es">Llevar la tecnología y la innovación hacia el mundo real, y en este caso la naturaleza, siempre fue un interés fuerte para mí, una pasión si se quisiera. No busco desarrollarlo como empresa, ni como un producto para emergencias reales, aunque me encantaría poder trabajar en algo así.</span></p><canvas data-art="land" role="img" data-en="Dot drawing: mountains and pine trees with a wildfire" data-es="Dibujo en puntos: montañas y pinos con un foco de incendio"></canvas></div>
