@@ -196,14 +196,95 @@ textarea.fld{resize:vertical;min-height:100px}
 @media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}.contact>div+div{border-left:0;border-top:1px solid var(--ink)}.base{min-height:0;align-items:flex-start;text-align:left;padding-top:20px}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}#load{display:none}.home h1 .l span{transform:none}}
-a.logo{color:inherit;text-decoration:none}.blank{min-height:calc(100vh - 32px)}@media(max-width:1000px){.blank{min-height:calc(100svh - 72px)}}
+a.logo{color:inherit;text-decoration:none}
+
+/* tabs (one per page of the log) */
+html{scrollbar-gutter:stable}
+/* computers: the page is drawn at 80% of its size */
+@media(min-width:1001px){
+ :root{--z:.8;--rail:clamp(232px,calc(16.5vw / var(--z)),300px)}
+ .shell{zoom:var(--z)}
+ .shell main{min-height:calc(100vh / var(--z) - 20px)}
+ .shell aside{height:calc(100vh / var(--z) - 20px)}
+}
+main{min-height:calc(100vh - 20px);display:flex;flex-direction:column}
+.tabs{display:flex;gap:4px;flex:none;overflow-x:auto;background:var(--page);padding:6px 10px 0;font-size:12px;box-shadow:inset 0 -1px var(--ink)}
+.tab{flex:none;min-height:30px;padding:2px 16px;background:none;border:1px solid var(--ink);border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap;color:var(--mut)}
+.tab:hover{color:var(--blue)}
+.tab[aria-selected=true]{background:var(--paper);color:var(--ink);border-bottom-color:var(--paper)}
+.tab:focus-visible{outline-offset:-4px}
+.panel{flex:1;padding:22px 28px 60px;font-size:12.5px}
+.panel[hidden]{display:none}
+.panel>*{max-width:72ch}
+.panel h2{font-weight:400;font-size:18px;line-height:1.3;text-transform:uppercase;margin:0 0 .5em}
+.panel p+h2,.panel ul+h2,.panel figure+h2{margin-top:1.8em}
+.panel h3{font-size:inherit;font-weight:500;margin:1.6em 0 .3em}
+.panel ul{margin:0 0 1em;padding-left:1.1em}
+.panel figure{margin:1.6em 0}
+.panel img{display:block;max-width:100%;height:auto}
+.panel figcaption{font-size:11px;color:var(--mut);margin-top:6px}
+/* live tab */
+#p-live{container-type:inline-size;padding-top:30px}
+#p-live>*{max-width:none}
+#p-live i{display:inline-block;width:7px;height:7px;border-radius:50%;border:1px solid var(--dot);flex:none}
+#p-live i.on{background:var(--dot)}
+.lv-top p{margin:0;max-width:none}
+.lv-mut,.lv-main figcaption,.lv-nums dt{color:var(--mut)}
+.lv-msg:empty{display:none}
+.lv-msg{border:1px solid var(--ink);padding:6px 10px;width:max-content;max-width:100%!important;margin:20px 0 0}
+.lv-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:40px 0 56px}
+.lv-nums:empty{display:none}
+.lv-nums dd{margin:0;font-size:38px;line-height:1.15;font-variant-numeric:tabular-nums}
+.lv-nums .hot dd{color:#c93c08}
+/* globe (overview), list, map (detail): three columns when there is room */
+.lv-main{display:grid;grid-template-columns:minmax(0,580px) clamp(250px,18cqi,360px) minmax(0,390px);justify-content:space-between;gap:56px clamp(40px,5cqi,110px);align-items:center}
+.lv-main figure{margin:0}
+.lv-main canvas{display:block;width:100%}
+.lv-map{position:relative}
+#lv-dots{position:absolute;inset:0;overflow:hidden}
+#lv-dots span{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%}
+.lv-main figcaption{margin-top:16px;font-size:inherit}
+.lv-m figcaption i{margin-right:6px}
+.lv-m figcaption i+i,.lv-m figcaption i:not(.on){margin-left:14px}
+#lv-globe{cursor:grab;touch-action:pan-y}
+#lv-globe:active{cursor:grabbing}
+#p-live h2{font-size:15px;margin:0 0 16px}
+#p-live h2:empty{display:none}
+.lv-l ul{list-style:none;margin:0;padding:0}
+.lv-l li{display:flex;align-items:center;gap:14px;padding:6px;margin:0 -6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lv-l li span+span{margin-left:auto;color:var(--mut)}
+.lv-l li.hov{background:var(--hov)}
+.lv-more{background:none;border:0;padding:0;margin-top:16px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lv-more:hover{text-decoration:none}
+@container (max-width:980px){.lv-main{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.lv-l{grid-column:1/-1;grid-row:2;max-width:340px}}
+@container (max-width:620px){.lv-main{grid-template-columns:minmax(0,1fr)}.lv-l{grid-row:auto;max-width:none}.lv-nums{grid-template-columns:repeat(2,minmax(0,1fr));margin:32px 0 40px}}
+@media(max-width:1000px){main{min-height:calc(100svh - 72px)}.panel{padding:18px 14px 50px}.tab{min-height:38px}}
 </style>
 </head>
 <body class="ready">
 <div class="shell">
  <div>
   <div class="top"><a class="m" href="index.html">TS · Tomás Schweizer</a><div class="r"><button id="mlang" type="button">ES</button></div></div>
-  <main id="main"><section class="blank" aria-label="Satellite Wildfire Detection"></section></main>
+  <main id="main">
+   <div class="tabs" role="tablist" aria-label="Satellite Wildfire Detection">
+    <button class="tab" type="button" role="tab" id="t-about" aria-controls="p-about" aria-selected="true">About</button>
+    <button class="tab" type="button" role="tab" id="t-v1" aria-controls="p-v1" aria-selected="false" tabindex="-1">22 Dec 2026 (v1)</button>
+    <button class="tab" type="button" role="tab" id="t-live" aria-controls="p-live" aria-selected="false" tabindex="-1">Live (v1)</button>
+   </div>
+
+   <!-- ===== ABOUT: write here, between <section> and </section>. A heading: <h2>Title</h2>   A paragraph: <p>Text</p> ===== -->
+   <section class="panel" role="tabpanel" id="p-about" aria-labelledby="t-about" tabindex="0">
+   </section>
+   <!-- ===== END ABOUT ===== -->
+
+   <!-- ===== VERSION 1 (22 Dec 2026): write here ===== -->
+   <section class="panel" role="tabpanel" id="p-v1" aria-labelledby="t-v1" tabindex="0" hidden>
+   </section>
+   <!-- ===== END VERSION 1 ===== -->
+
+   <!-- LIVE: filled by live.js -->
+   <section class="panel" role="tabpanel" id="p-live" aria-labelledby="t-live" tabindex="0" hidden></section>
+  </main>
  </div>
  <aside aria-label="Index">
   <a class="logo" href="index.html" aria-label="Tomás Schweizer, home">
@@ -219,26 +300,42 @@ a.logo{color:inherit;text-decoration:none}.blank{min-height:calc(100vh - 32px)}@
 {
 const EMAIL='tomas.schweizer09@gmail.com',LINKEDIN='https://www.linkedin.com/in/tomaschweizer/',GITHUB='https://github.com/tomasschweizer09';
 const T={
-en:{lang:'en',mlang:'ES',meta:[['Contact',[['index.html#contact','Inquiry'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Social',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Lang',null]]},
-es:{lang:'es',mlang:'EN',meta:[['Contacto',[['index.html#contact','Consultas'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Redes',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Idioma',null]]}
+en:{lang:'en',mlang:'ES',tabs:{about:'About',v1:'22 Dec 2026 (v1)',live:'Live (v1)'},meta:[['Contact',[['index.html#contact','Inquiry'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Social',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Lang',null]]},
+es:{lang:'es',mlang:'EN',tabs:{about:'Sobre el proyecto',v1:'22 dic 2026 (v1)',live:'En vivo (v1)'},meta:[['Contacto',[['index.html#contact','Consultas'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Redes',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Idioma',null]]}
 };
 const $=id=>document.getElementById(id);
 let L,lang='en';
 function render(){
  document.documentElement.lang=L.lang;$('mlang').textContent=L.mlang;
+ for(const k in L.tabs)$('t-'+k).textContent=L.tabs[k];
  $('meta').innerHTML=L.meta.map(r=>`<span>${r[0]}</span><div${r[1]?'':' class="lg"'}>${r[1]?r[1].map(l=>`<a href="${l[0]}">${l[1]}</a>`).join(''):`<button type="button" data-l="en" aria-pressed="${lang==='en'}">EN</button><button type="button" data-l="es" aria-pressed="${lang==='es'}">ES</button>`}</div>`).join('');
  document.querySelectorAll('a[href^="http"],a[href="cv.pdf"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
  document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 }
 function setLang(l){lang=l;L=T[l];try{localStorage.setItem('ts-lang',l)}catch(e){}render()}
 $('mlang').addEventListener('click',()=>setLang(lang==='es'?'en':'es'));
+// tabs: the address stays wildfire.html whichever tab is open
+const tabs=[...document.querySelectorAll('.tab')],key=t=>t.id.slice(2);
+function openTab(t){
+ tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('p-'+key(x)).hidden=!on});
+ scrollTo({top:0,behavior:'instant'});onScroll();
+}
+tabs.forEach((t,i)=>{
+ t.addEventListener('click',()=>openTab(t));
+ t.addEventListener('keydown',e=>{
+  const n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:tabs.length-1}[e.key];
+  if(n===undefined)return;
+  e.preventDefault();const to=tabs[(n+tabs.length)%tabs.length];openTab(to);to.focus();
+ });
+});
 $('yr').textContent=new Date().getFullYear();
 const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;$('pct').textContent=`${h>0?Math.round(scrollY/h*100):0}/100%`};
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('pointermove',e=>{$('xy').textContent=`${Math.round(e.clientX)}(X) , ${Math.round(e.clientY)}(Y)`},{passive:true});
 try{lang=localStorage.getItem('ts-lang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch(e){}
-L=T[lang]||T.en;render();onScroll();
+L=T[lang]||T.en;render();openTab(tabs[0]);
 }
 </script>
+<script src="live.js"></script>
 </body>
 </html>
