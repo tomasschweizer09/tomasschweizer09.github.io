@@ -254,6 +254,9 @@ html[lang=en] #p-about [lang=es],html[lang=es] #p-about [lang=en]{display:none}
 /* globe (overview), list, map (detail): three columns when there is room */
 .lv-main{display:grid;grid-template-columns:minmax(0,580px) clamp(250px,18cqi,360px) minmax(0,390px);justify-content:space-between;gap:56px clamp(40px,5cqi,110px);align-items:center}
 .lv-main figure{margin:0}
+/* the list hangs from a fixed height and grows into a second row, so the globe and the map stay still */
+.lv-main{grid-template-rows:auto 1fr;row-gap:0}
+.lv-g{grid-area:1/1}.lv-m{grid-area:1/3}.lv-l{grid-area:1/2/span 2;align-self:start;margin-top:clamp(40px,14cqi,210px)}
 .lv-main canvas{display:block;width:100%}
 .lv-map{position:relative}
 #lv-dots{position:absolute;inset:0;overflow:hidden}
@@ -270,9 +273,10 @@ html[lang=en] #p-about [lang=es],html[lang=es] #p-about [lang=en]{display:none}
 .lv-l li span+span{margin-left:auto;color:var(--mut)}
 .lv-l li.hov{background:var(--hov)}
 .lv-more{background:none;border:0;padding:0;margin-top:16px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.lv-more+.lv-more{margin-left:20px}
 .lv-more:hover{text-decoration:none}
-@container (max-width:980px){.lv-main{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.lv-l{grid-column:1/-1;grid-row:2;max-width:340px}}
-@container (max-width:620px){.lv-main{grid-template-columns:minmax(0,1fr)}.lv-l{grid-row:auto;max-width:none}.lv-nums{grid-template-columns:repeat(2,minmax(0,1fr));margin:32px 0 40px}}
+@container (max-width:980px){.lv-main{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);row-gap:56px}.lv-m{grid-area:1/2}.lv-l{grid-area:2/1/auto/-1;margin-top:0;max-width:340px}}
+@container (max-width:620px){.lv-main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.lv-g,.lv-l,.lv-m{grid-area:auto}.lv-l{order:1;max-width:none}.lv-nums{grid-template-columns:repeat(2,minmax(0,1fr));margin:32px 0 40px}}
 @media(max-width:1000px){main{min-height:calc(100svh - 72px)}.panel{padding:18px 14px 50px}.tab{min-height:38px}}
 </style>
 </head>

@@ -12,7 +12,7 @@ en:{lead:'Fire alerts for Argentina, from a new satellite image about every 10 m
  now:'alerts now',day:'alerts in the last 24 hours',noaa:'found by NOAA in the same image',ago:m=>`last image, ${m} ago`,
  globe:'Black dots are clouds. Drag to turn.',globeA:'Turning globe with the clouds the satellite GOES-19 sees now and the alerts',
  pic:['now','earlier'],picA:'Latest infrared satellite picture of Argentina with the alerts',
- list:'Latest alerts',all:n=>`Show all ${n}`,less:'Show fewer',none:'No alerts.'},
+ list:'Latest alerts',more:'Show more',less:'Show fewer',none:'No alerts.'},
 es:{lead:'Alertas de incendios en Argentina, con una imagen satelital nueva cada 10 minutos, más o menos.',
  warn:'Experimental: en las pruebas, cerca de la mitad de las alertas eran incendios confirmados. No usar para emergencias.',
  load:'Cargando el último resultado…',fail:'No se pudieron cargar los resultados. Probá de nuevo en unos minutos.',
@@ -20,7 +20,7 @@ es:{lead:'Alertas de incendios en Argentina, con una imagen satelital nueva cada
  now:'alertas ahora',day:'alertas en las últimas 24 horas',noaa:'encontradas por la NOAA en la misma imagen',ago:m=>`última imagen, hace ${m}`,
  globe:'Los puntos negros son nubes. Arrastrá para girar.',globeA:'Globo que gira con las nubes que ve ahora el satélite GOES-19 y las alertas',
  pic:['ahora','antes'],picA:'Última imagen satelital infrarroja de Argentina con las alertas',
- list:'Últimas alertas',all:n=>`Ver las ${n}`,less:'Ver menos',none:'Sin alertas.'}
+ list:'Últimas alertas',more:'Ver más',less:'Ver menos',none:'Sin alertas.'}
 };
 const $=id=>document.getElementById(id),root=$('p-live'),FIRE='#ff5a1f',R=Math.PI/180;
 const lang=()=>T[document.documentElement.lang]||T.en;
@@ -29,7 +29,7 @@ root.innerHTML=`<div class="lv-top"><p id="lv-lead"></p><p class="lv-mut" id="lv
 <div class="lv-main"><figure class="lv-g"><canvas id="lv-globe" role="img"></canvas><figcaption id="lv-gc"></figcaption></figure>
 <section class="lv-l"><h2 id="lv-h"></h2><div id="lv-list"></div></section>
 <figure class="lv-m"><div class="lv-map"><canvas id="lv-pic" role="img"></canvas><div id="lv-dots"></div></div><figcaption id="lv-pc"></figcaption></figure></div>`;
-const FEW=6;let all=false; // the list shows the newest 6 until asked for all
+const FEW=6,STEP=5;let shown=FEW; // the list shows the newest 6, and 5 more with each "Show more"
 let hot=null; // id of the alert under the mouse, marked in the list, on the map and on the globe
 let D=null,failed=false,land=null,disk=null,arg=null;
 
@@ -58,14 +58,14 @@ function text(){
   .map((r,i)=>`<div${i===0&&D.alerts_now?' class="hot"':''}><dd>${esc(r[0])}</dd><dt>${esc(r[1])}</dt></div>`).join('');
  const N=D.events.length,today=clock(D.image.argentina_seen,true).split(',')[0];
  const when=t=>{const c=clock(t,true);return c.split(',')[0]===today?clock(t):c}; // the date only if it isn't the image's day
- $('lv-list').innerHTML=N?`<ul>${(all?D.events:D.events.slice(0,FEW)).map(e=>`<li data-id="${esc(e.id)}"><i${e.now?' class="on"':''}></i><span>${when(e.start)}</span><span>${place(e)}</span></li>`).join('')}</ul>${N>FEW?`<button type="button" class="lv-more" aria-expanded="${all}">${all?L.less:L.all(N)}</button>`:''}`:`<p>${L.none}</p>`;
+ $('lv-list').innerHTML=N?`<ul>${D.events.slice(0,shown).map(e=>`<li data-id="${esc(e.id)}"><i${e.now?' class="on"':''}></i><span>${when(e.start)}</span><span>${place(e)}</span></li>`).join('')}</ul>${N>shown?`<button type="button" class="lv-more" data-n="${shown+STEP}">${L.more}</button>`:''}${shown>FEW?`<button type="button" class="lv-more" data-n="${FEW}">${L.less}</button>`:''}`:`<p>${L.none}</p>`;
  dots();mark();
 }
 function mark(){document.querySelectorAll('#lv-list li[data-id]').forEach(t=>t.classList.toggle('hov',t.dataset.id===hot))}
 function point(id){if(id===hot)return;hot=id;mark();drawPic();if(still)drawGlobe(0)}
 $('lv-list').addEventListener('pointerover',e=>{const t=e.target.closest('li[data-id]');point(t?t.dataset.id:null)});
 $('lv-list').addEventListener('pointerleave',()=>point(null));
-$('lv-list').addEventListener('click',e=>{if(e.target.closest('.lv-more')){all=!all;text();$('lv-list').querySelector('.lv-more').focus()}});
+$('lv-list').addEventListener('click',e=>{const b=e.target.closest('.lv-more');if(b){shown=+b.dataset.n;text();$('lv-list').querySelector('.lv-more')?.focus({preventScroll:true})}});
 
 /* ---- the picture of Argentina, as dots ---- */
 function size(c,w,h){const r=Math.min(2,devicePixelRatio||1);c.width=Math.round(w*r);c.height=Math.round(h*r);c.style.height=h+'px';const x=c.getContext('2d');x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,w,h);return x}
