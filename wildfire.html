@@ -223,6 +223,21 @@ main{min-height:calc(100vh - 20px);display:flex;flex-direction:column}
 .panel figure{margin:1.6em 0}
 .panel img{display:block;max-width:100%;height:auto}
 .panel figcaption{font-size:11px;color:var(--mut);margin-top:6px}
+/* about tab: text and dot drawings, swapping sides on each row */
+#p-about{padding-top:44px}
+#p-about .ab{max-width:940px;margin:0 auto 72px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(40px,6vw,96px);align-items:center}
+#p-about .ab:last-child{margin-bottom:20px}
+#p-about .ab p{margin:0;max-width:48ch}
+html[lang=en] #p-about [lang=es],html[lang=es] #p-about [lang=en]{display:none}
+#p-about canvas{display:block;width:100%;aspect-ratio:10/7}
+#p-about .ab:nth-child(even){grid-template-columns:minmax(0,440px) minmax(0,1fr)}
+#p-about .ab:nth-child(even) p{order:2}
+@media(max-width:760px){
+ #p-about{padding-top:24px}
+ #p-about .ab,#p-about .ab:nth-child(even){grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:48px}
+ #p-about .ab:nth-child(even) p{order:0}
+ #p-about canvas{max-width:340px;margin:0 auto}
+}
 /* live tab */
 #p-live{container-type:inline-size;padding-top:30px}
 #p-live>*{max-width:none}
@@ -268,12 +283,16 @@ main{min-height:calc(100vh - 20px);display:flex;flex-direction:column}
   <main id="main">
    <div class="tabs" role="tablist" aria-label="Satellite Wildfire Detection">
     <button class="tab" type="button" role="tab" id="t-about" aria-controls="p-about" aria-selected="true">About</button>
-    <button class="tab" type="button" role="tab" id="t-v1" aria-controls="p-v1" aria-selected="false" tabindex="-1">22 Dec 2026 (v1)</button>
     <button class="tab" type="button" role="tab" id="t-live" aria-controls="p-live" aria-selected="false" tabindex="-1">Live (v1)</button>
+    <button class="tab" type="button" role="tab" id="t-v1" aria-controls="p-v1" aria-selected="false" tabindex="-1">Log 22/12/2026 (v1)</button>
    </div>
 
-   <!-- ===== ABOUT: write here, between <section> and </section>. A heading: <h2>Title</h2>   A paragraph: <p>Text</p> ===== -->
+   <!-- ===== ABOUT: each row has its text in English and Spanish; the drawings are in the script at the end ===== -->
    <section class="panel" role="tabpanel" id="p-about" aria-labelledby="t-about" tabindex="0">
+    <div class="ab"><p><span lang="en">Inspired by organizations like NASA and Satellites on Fire, I set out to build a model that detects wildfires. Why? The answer is, why not?</span><span lang="es">Inspirado en organizaciones como la NASA y Satellites on Fire, salí a armar un modelo que detecta incendios forestales. ¿Por qué? La respuesta es, ¿por qué no?</span></p><canvas data-art="sat" role="img" data-en="Dot drawing: a satellite looking at a wildfire on the Earth" data-es="Dibujo en puntos: un satélite mira un incendio sobre la Tierra"></canvas></div>
+    <div class="ab"><p><span lang="en">I have always cared about the environment, and at university I discovered the world of machine learning and predictive models. So much so that my own thesis was based on a predictive model.</span><span lang="es">Siempre me gustó lo ambiental, y en la facultad descubrí el mundo del machine learning y modelos predictivos. Tanto así, que mismo mi tesis se basó en un modelo predictivo.</span></p><canvas data-art="tree" role="img" data-en="Dot drawing: a tree shaped like a decision tree" data-es="Dibujo en puntos: un árbol con forma de árbol de decisión"></canvas></div>
+    <div class="ab"><p><span lang="en">Bringing technology and innovation into the real world, and in this case into nature, has always been a strong interest of mine, a passion if you will. I am not looking to turn this into a company, or into a product for real emergencies, although I would love to work on something like this.</span><span lang="es">Llevar la tecnología y la innovación hacia el mundo real, y en este caso la naturaleza, siempre fue un interés fuerte para mí, una pasión si se quisiera. No busco desarrollarlo como empresa, ni como un producto para emergencias reales, aunque me encantaría poder trabajar en algo así.</span></p><canvas data-art="land" role="img" data-en="Dot drawing: mountains and pine trees with a wildfire" data-es="Dibujo en puntos: montañas y pinos con un foco de incendio"></canvas></div>
+    <div class="ab"><p><span lang="en">I wanted to learn about this world, about this technology, and to create something out of pure curiosity and fun. For the pleasure of knowledge, of building, of creating something worthwhile.</span><span lang="es">Quería aprender de este mundo, de esta tecnología, y crear algo por pura curiosidad y diversión. Por placer al conocimiento, al desarrollo, a la creación de algo que valga la pena.</span></p><canvas data-art="lens" role="img" data-en="Dot drawing: a magnifying glass finding a flame" data-es="Dibujo en puntos: una lupa que encuentra una llama"></canvas></div>
    </section>
    <!-- ===== END ABOUT ===== -->
 
@@ -300,8 +319,8 @@ main{min-height:calc(100vh - 20px);display:flex;flex-direction:column}
 {
 const EMAIL='tomas.schweizer09@gmail.com',LINKEDIN='https://www.linkedin.com/in/tomaschweizer/',GITHUB='https://github.com/tomasschweizer09';
 const T={
-en:{lang:'en',mlang:'ES',tabs:{about:'About',v1:'22 Dec 2026 (v1)',live:'Live (v1)'},meta:[['Contact',[['index.html#contact','Inquiry'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Social',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Lang',null]]},
-es:{lang:'es',mlang:'EN',tabs:{about:'Sobre el proyecto',v1:'22 dic 2026 (v1)',live:'En vivo (v1)'},meta:[['Contacto',[['index.html#contact','Consultas'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Redes',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Idioma',null]]}
+en:{lang:'en',mlang:'ES',tabs:{about:'About',v1:'Log 22/12/2026 (v1)',live:'Live (v1)'},meta:[['Contact',[['index.html#contact','Inquiry'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Social',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Lang',null]]},
+es:{lang:'es',mlang:'EN',tabs:{about:'Sobre el proyecto',v1:'Log 22/12/2026 (v1)',live:'En vivo (v1)'},meta:[['Contacto',[['index.html#contact','Consultas'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Redes',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Idioma',null]]}
 };
 const $=id=>document.getElementById(id);
 let L,lang='en';
@@ -309,6 +328,7 @@ function render(){
  document.documentElement.lang=L.lang;$('mlang').textContent=L.mlang;
  for(const k in L.tabs)$('t-'+k).textContent=L.tabs[k];
  $('meta').innerHTML=L.meta.map(r=>`<span>${r[0]}</span><div${r[1]?'':' class="lg"'}>${r[1]?r[1].map(l=>`<a href="${l[0]}">${l[1]}</a>`).join(''):`<button type="button" data-l="en" aria-pressed="${lang==='en'}">EN</button><button type="button" data-l="es" aria-pressed="${lang==='es'}">ES</button>`}</div>`).join('');
+ document.querySelectorAll('#p-about canvas').forEach(c=>c.setAttribute('aria-label',c.dataset[lang]));
  document.querySelectorAll('a[href^="http"],a[href="cv.pdf"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
  document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
 }
@@ -334,6 +354,75 @@ addEventListener('scroll',onScroll,{passive:true});
 addEventListener('pointermove',e=>{$('xy').textContent=`${Math.round(e.clientX)}(X) , ${Math.round(e.clientY)}(Y)`},{passive:true});
 try{lang=localStorage.getItem('ts-lang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch(e){}
 L=T[lang]||T.en;render();openTab(tabs[0]);
+}
+</script>
+<script>
+// About drawings: each scene is painted in greys on a hidden canvas (800 x 560) and redrawn as dots, like the live map.
+// Darker = bigger dot; anything painted in FIRE stays orange.
+{
+const FIRE='#ff5a1f',g=v=>`rgb(${v},${v},${v})`;
+const poly=(x,c,p)=>{x.fillStyle=c;x.beginPath();p.forEach((q,i)=>x[i?'lineTo':'moveTo'](q[0],q[1]));x.closePath();x.fill()};
+const disc=(x,c,a,b,r)=>{x.fillStyle=c;x.beginPath();x.arc(a,b,r,0,7);x.fill()};
+const fade=(x,y0,y1,a,b)=>{const q=x.createLinearGradient(0,y0,0,y1);q.addColorStop(0,a);q.addColorStop(1,b);return q};
+const flame=(x,a,b,s,c)=>{x.save();x.translate(a,b);x.scale(s,s);x.fillStyle=c;x.beginPath();x.moveTo(0,0);
+ x.bezierCurveTo(-48,0,-60,-42,-36,-76);x.bezierCurveTo(-30,-58,-22,-54,-16,-58);x.bezierCurveTo(-24,-96,-4,-124,18,-142);
+ x.bezierCurveTo(12,-104,54,-84,50,-40);x.bezierCurveTo(48,-12,26,0,0,0);x.fill();x.restore()};
+const pine=(x,a,b,s,c)=>{for(let i=0;i<4;i++)poly(x,c,[[a,b-s*(1-i*.17)],[a-s*(.13+i*.055),b-s*(.62-i*.19)],[a+s*(.13+i*.055),b-s*(.62-i*.19)]]);x.fillRect(a-s*.03,b-s*.1,s*.06,s*.1)};
+const ART={
+sat(x){
+ const q=x.createRadialGradient(470,1010,440,470,1010,640);q.addColorStop(0,g(225));q.addColorStop(.75,g(120));q.addColorStop(1,g(10));
+ poly(x,g(218),[[262,212],[455,420],[650,420]]);
+ disc(x,q,470,1010,640);
+ flame(x,552,386,.62,FIRE);
+ x.save();x.translate(232,190);x.rotate(-.9);x.scale(.88,.88);
+ for(const s of [-1,1]){x.fillStyle=g(70);x.fillRect(s*42,-6,s*24,12);
+  for(let i=0;i<3;i++)for(let j=0;j<2;j++){x.fillStyle=g(i%2?95:40);x.fillRect(s*(66+i*40)-(s<0?34:0),-36+j*38,34,33)}}
+ x.fillStyle=g(0);x.fillRect(-40,-44,80,88);x.fillStyle=g(150);x.fillRect(-24,-28,30,56);
+ x.fillStyle=g(60);x.fillRect(-14,44,28,22);x.restore();
+},
+tree(x){
+ x.lineCap='round';let n=0;
+ const go=(a,b,ang,len,d)=>{const c=a+Math.sin(ang)*len,e=b-Math.cos(ang)*len;
+  x.strokeStyle=g(d>3?0:40);x.lineWidth=5+d*d*.95;x.beginPath();x.moveTo(a,b);x.lineTo(c,e);x.stroke();
+  if(!d){leaves.push([c,e,n++]);return}
+  const s=.24+(5-d)*.045;go(c,e,ang-s-.05,len*.8,d-1);go(c,e,ang+s,len*.8,d-1)},leaves=[];
+ go(400,520,0,128,5);
+ for(const [a,b,i] of leaves.sort((p,q)=>(p[2]===21)-(q[2]===21)))disc(x,i===21?FIRE:g([25,110,165][i%3]),a,b,i===21?21:15);
+},
+land(x){
+ disc(x,g(205),190,130,62);
+ poly(x,fade(x,120,430,g(120),g(240)),[[-200,400],[40,250],[150,310],[330,120],[440,235],[520,180],[700,330],[1000,230],[1000,560],[-200,560]]);
+ for(let i=0;i<9;i++)disc(x,g(150+i*10),566+i*i*2.1,318-i*32,17+i*5.5);
+ poly(x,fade(x,290,560,g(70),g(200)),[[-200,470],[90,380],[270,430],[470,335],[640,350],[800,410],[1000,380],[1000,700],[-200,700]]);
+ flame(x,562,372,.62,FIRE);
+ for(const [a,b,s] of [[150,440,120],[215,478,170],[290,500,125],[610,496,120],[672,462,165]])pine(x,a,b,s,g(0));
+},
+lens(x){
+ x.fillStyle=g(226);x.fillRect(-600,-600,2000,1800);
+ x.lineCap='round';x.strokeStyle=g(0);x.lineWidth=46;x.beginPath();x.moveTo(520,392);x.lineTo(660,520);x.stroke();
+ disc(x,g(0),380,262,190);disc(x,g(255),380,262,164);
+ x.save();x.beginPath();x.arc(380,262,164,0,7);x.clip();
+ x.fillStyle=fade(x,340,430,g(150),g(40));x.fillRect(200,350,360,100);
+ flame(x,380,366,1.45,FIRE);flame(x,384,366,.62,g(255));x.restore();
+}};
+const draw=c=>{const w=c.clientWidth,h=c.clientHeight;if(!w)return;
+ const o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d',{willReadFrequently:true});
+ x.fillStyle='#fff';x.fillRect(0,0,w,h);
+ const k=w/800*({sat:.86,tree:.86,lens:.8}[c.dataset.art]||1);
+ x.translate((w-800*k)/2,(h-560*k)/2);x.scale(k,k);
+ if(c.dataset.art==='tree'){x.fillStyle=fade(x,514,600,g(90),g(255));x.fillRect(-800,514,2400,86)}
+ ART[c.dataset.art](x);
+ // no hard edges: the dots shrink to nothing towards an oval
+ x.setTransform(w/2,0,0,h/2,w/2,h/2);const v=x.createRadialGradient(0,0,{land:.82,lens:.25}[c.dataset.art]||.66,0,0,1);v.addColorStop(0,'rgba(255,255,255,0)');v.addColorStop(1,'#fff');
+ x.fillStyle=v;x.fillRect(-1,-1,2,2);
+ const d=x.getImageData(0,0,w,h).data,r=Math.min(2,devicePixelRatio||1);c.width=w*r;c.height=h*r;
+ const y=c.getContext('2d');y.scale(r,r);const s=3;
+ for(let j=0,b=s/2;b<h;j++,b+=s*.87)for(let a=j%2?s:s/2;a<w;a+=s){
+  const i=4*(Math.floor(b)*w+Math.floor(a)),hot=d[i]-d[i+2]>60,t=hot?.95:1-d[i]/255;
+  if(t<.03)continue;y.fillStyle=hot?FIRE:'#000';y.beginPath();y.arc(a,b,s*.54*Math.sqrt(t),0,7);y.fill()}
+};
+const seen=new ResizeObserver(l=>l.forEach(e=>draw(e.target)));
+document.querySelectorAll('#p-about canvas').forEach(c=>seen.observe(c));
 }
 </script>
 <script src="live.js"></script>
