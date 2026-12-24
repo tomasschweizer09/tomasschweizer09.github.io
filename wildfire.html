@@ -213,6 +213,8 @@ html{scrollbar-gutter:stable}
 main{min-height:calc(100vh - 20px);display:flex;flex-direction:column}
 .tabs{display:flex;gap:4px;flex:none;overflow-x:auto;background:var(--page);padding:6px 10px 0;font-size:12px;box-shadow:inset 0 -1px var(--ink)}
 .tab{flex:none;min-height:30px;padding:2px 16px;background:none;border:1px solid var(--ink);border-radius:10px 10px 0 0;cursor:pointer;white-space:nowrap;color:var(--mut)}
+a.tab{display:grid;place-items:center;text-decoration:none;color:var(--ink);font-size:17px;line-height:1}
+.tabs>div{display:contents}
 .tab:hover{color:var(--blue)}
 .tab[aria-selected=true]{background:var(--paper);color:var(--ink);border-bottom-color:var(--paper)}
 .tab:focus-visible{outline-offset:-4px}
@@ -316,10 +318,13 @@ html[lang=en] #p-v1 .two [lang=es],html[lang=es] #p-v1 .two [lang=en]{display:no
  <div>
   <div class="top"><a class="m" href="index.html">TS · Tomás Schweizer</a><div class="r"><button id="mlang" type="button">ES</button></div></div>
   <main id="main">
-   <div class="tabs" role="tablist" aria-label="Satellite Wildfire Detection">
+   <div class="tabs">
+    <a class="tab" id="home" href="index.html">←</a>
+    <div role="tablist" aria-label="Satellite Wildfire Detection">
     <button class="tab" type="button" role="tab" id="t-about" aria-controls="p-about" aria-selected="true">About</button>
     <button class="tab" type="button" role="tab" id="t-live" aria-controls="p-live" aria-selected="false" tabindex="-1">Live (v1)</button>
     <button class="tab" type="button" role="tab" id="t-v1" aria-controls="p-v1" aria-selected="false" tabindex="-1">Log 22/12/2026 (v1)</button>
+    </div>
    </div>
 
    <!-- ===== ABOUT: each row has its text in English and Spanish; the drawings are in the script at the end ===== -->
@@ -368,8 +373,8 @@ html[lang=en] #p-v1 .two [lang=es],html[lang=es] #p-v1 .two [lang=en]{display:no
 {
 const EMAIL='tomas.schweizer09@gmail.com',LINKEDIN='https://www.linkedin.com/in/tomaschweizer/',GITHUB='https://github.com/tomasschweizer09';
 const T={
-en:{lang:'en',mlang:'ES',back:'← Back',nav:'Sections',tabs:{about:'About',v1:'Log 22/12/2026 (v1)',live:'Live (v1)'},meta:[['Contact',[['index.html#contact','Inquiry'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Social',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Lang',null]]},
-es:{lang:'es',mlang:'EN',back:'← Volver',nav:'Secciones',tabs:{about:'Sobre el proyecto',v1:'Log 22/12/2026 (v1)',live:'En vivo (v1)'},meta:[['Contacto',[['index.html#contact','Consultas'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Redes',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Idioma',null]]}
+en:{lang:'en',mlang:'ES',back:'← Back',home:'Back to the main page',nav:'Sections',tabs:{about:'About',v1:'Log 22/12/2026 (v1)',live:'Live (v1)'},meta:[['Contact',[['index.html#contact','Inquiry'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Social',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Lang',null]]},
+es:{lang:'es',mlang:'EN',back:'← Volver',home:'Volver a la página principal',nav:'Secciones',tabs:{about:'Sobre el proyecto',v1:'Log 22/12/2026 (v1)',live:'En vivo (v1)'},meta:[['Contacto',[['index.html#contact','Consultas'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Redes',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Idioma',null]]}
 };
 const $=id=>document.getElementById(id);
 let L,lang='en';
@@ -380,12 +385,13 @@ function render(){
  document.querySelectorAll('[data-es]').forEach(c=>c.setAttribute('aria-label',c.dataset[lang]));
  document.querySelectorAll('a[href^="http"],a[href="cv.pdf"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
  document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+ $('home').title=L.home;$('home').setAttribute('aria-label',L.home);
  menu();
 }
 function setLang(l){lang=l;L=T[l];try{localStorage.setItem('ts-lang',l)}catch(e){}render()}
 $('mlang').addEventListener('click',()=>setLang(lang==='es'?'en':'es'));
 // tabs: the address stays wildfire.html whichever tab is open
-const tabs=[...document.querySelectorAll('.tab')],key=t=>t.id.slice(2);
+const tabs=[...document.querySelectorAll('[role=tab]')],key=t=>t.id.slice(2);
 function openTab(t){
  tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('p-'+key(x)).hidden=!on});
  picked=null;inLog=true;menu();
