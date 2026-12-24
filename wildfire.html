@@ -38,10 +38,12 @@ aside{position:sticky;top:10px;height:calc(100vh - 20px);overflow-y:auto;backgro
 @keyframes mq{to{transform:translateX(-50%)}}
 .ts{flex:1;display:grid;place-items:center;font-weight:500;font-size:clamp(36px,6vh,52px);line-height:1}
 .snav{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--ink);padding:12px 0}
-.snav a{text-decoration:none;line-height:1.95;position:relative;text-align:center;display:block}
-.snav a:hover span{text-decoration:underline}
-.snav a::after{content:"";position:absolute;right:8px;top:8px;width:6px;height:6px;border-radius:50%;background:transparent;transition:background .3s}
-.snav a.on::after{background:var(--dot)}
+.snav button{background:none;border:0;padding:4px 22px;cursor:pointer;line-height:1.5;position:relative;text-align:center;display:block;width:100%}
+.snav button:hover span{text-decoration:underline;text-underline-offset:3px}
+.snav button:focus-visible{outline-offset:-4px}
+.snav .back{color:var(--mut);margin-bottom:14px}
+.snav button::after{content:"";position:absolute;right:8px;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:transparent;transition:background .3s}
+.snav .on::after{background:var(--dot)}
 .meta{display:grid;grid-template-columns:80px minmax(0,1fr);border-bottom:1px solid var(--ink);flex:none}
 .meta>*{padding:4px 8px;border-bottom:1px solid var(--ink)}
 .meta>:nth-last-child(-n+2){border-bottom:0}
@@ -244,7 +246,7 @@ html[lang=en] #p-v1 [lang=es],html[lang=es] #p-v1 [lang=en]{display:none}
 #p-v1 .tx{max-width:90ch}
 #p-v1 .mt{max-width:440px}
 #p-v1 .mt>figure>img,#p-v1 .gr{display:block;width:100%;max-width:320px;height:auto}
-#p-v1 h2{font-size:15px;margin:0 0 1em}
+#p-v1 h2{font-size:15px;margin:0 0 1em;scroll-margin-top:22px}
 #p-v1 li{margin:0 0 .7em}
 #p-v1 b{font-weight:500}
 #p-v1 figure{margin:0 0 34px}
@@ -355,7 +357,8 @@ html[lang=en] #p-v1 .two [lang=es],html[lang=es] #p-v1 .two [lang=en]{display:no
    <div class="mq" aria-hidden="true"><div class="mqt"><span>DATA · AUTOMATION · AI · MARTECH · BUENOS AIRES · </span><span>DATA · AUTOMATION · AI · MARTECH · BUENOS AIRES · </span></div></div>
    <b class="ts" aria-hidden="true">TS</b>
   </a>
-  <div class="snav" aria-hidden="true"></div>
+  <!-- filled by the script: the tabs, or the titles of the log when a log is open -->
+  <nav class="snav" id="snav"></nav>
   <div class="meta" id="meta"></div>
   <div class="rfoot"><b>© <span id="yr">2026</span></b><div class="hud"><span id="pct">0/100%</span><span id="xy">0(X) , 0(Y)</span></div></div>
  </aside>
@@ -364,8 +367,8 @@ html[lang=en] #p-v1 .two [lang=es],html[lang=es] #p-v1 .two [lang=en]{display:no
 {
 const EMAIL='tomas.schweizer09@gmail.com',LINKEDIN='https://www.linkedin.com/in/tomaschweizer/',GITHUB='https://github.com/tomasschweizer09';
 const T={
-en:{lang:'en',mlang:'ES',tabs:{about:'About',v1:'Log 22/12/2026 (v1)',live:'Live (v1)'},meta:[['Contact',[['index.html#contact','Inquiry'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Social',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Lang',null]]},
-es:{lang:'es',mlang:'EN',tabs:{about:'Sobre el proyecto',v1:'Log 22/12/2026 (v1)',live:'En vivo (v1)'},meta:[['Contacto',[['index.html#contact','Consultas'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Redes',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Idioma',null]]}
+en:{lang:'en',mlang:'ES',back:'← Back',nav:'Sections',tabs:{about:'About',v1:'Log 22/12/2026 (v1)',live:'Live (v1)'},meta:[['Contact',[['index.html#contact','Inquiry'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Social',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Lang',null]]},
+es:{lang:'es',mlang:'EN',back:'← Volver',nav:'Secciones',tabs:{about:'Sobre el proyecto',v1:'Log 22/12/2026 (v1)',live:'En vivo (v1)'},meta:[['Contacto',[['index.html#contact','Consultas'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Redes',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Idioma',null]]}
 };
 const $=id=>document.getElementById(id);
 let L,lang='en';
@@ -376,6 +379,7 @@ function render(){
  document.querySelectorAll('[data-es]').forEach(c=>c.setAttribute('aria-label',c.dataset[lang]));
  document.querySelectorAll('a[href^="http"],a[href="cv.pdf"]').forEach(a=>{a.target='_blank';a.rel='noopener noreferrer'});
  document.querySelectorAll('[data-l]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+ menu();
 }
 function setLang(l){lang=l;L=T[l];try{localStorage.setItem('ts-lang',l)}catch(e){}render()}
 $('mlang').addEventListener('click',()=>setLang(lang==='es'?'en':'es'));
@@ -383,8 +387,30 @@ $('mlang').addEventListener('click',()=>setLang(lang==='es'?'en':'es'));
 const tabs=[...document.querySelectorAll('.tab')],key=t=>t.id.slice(2);
 function openTab(t){
  tabs.forEach(x=>{const on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('p-'+key(x)).hidden=!on});
+ picked=null;inLog=true;menu();
  scrollTo({top:0,behavior:'instant'});onScroll();
 }
+// right column: the tabs; with a log open, the titles of its text ("back" shows the tabs again, the log stays open)
+let inLog=true,picked=null,heads=[];
+function menu(){
+ const t=tabs.find(x=>x.getAttribute('aria-selected')==='true');
+ heads=inLog?[...document.querySelectorAll(`#p-${key(t)} .lg h2`)]:[];
+ const b=(txt,on,go,c='')=>{const e=document.createElement('button'),s=document.createElement('span');e.type='button';e.className=c+(on?' on':'');if(on)e.setAttribute('aria-current','true');s.textContent=txt;e.append(s);e.addEventListener('click',go);return e};
+ $('snav').setAttribute('aria-label',L.nav);
+ $('snav').replaceChildren(...heads.length
+  ?[b(L.back,false,()=>{inLog=false;menu();$('snav').querySelector('.on').focus({preventScroll:true})},'back'),
+    ...heads.map(h=>b(h.querySelector(`[lang=${lang}]`).textContent,false,()=>{picked=h;h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView();mark()}))]
+  :tabs.map(x=>b(x.textContent,x===t,()=>openTab(x))));
+ mark();
+}
+// orange dot on the title being read: the one just clicked or, once the reader scrolls, the last one above the upper third
+function mark(){
+ if(!heads.length)return;
+ const end=scrollY>0&&scrollY+innerHeight>=document.documentElement.scrollHeight-2;
+ const now=picked||(end?heads.at(-1):heads.filter(h=>h.getBoundingClientRect().top<innerHeight/3).at(-1)||heads[0]);
+ [...$('snav').children].slice(1).forEach((e,i)=>{const on=heads[i]===now;e.classList.toggle('on',on);on?e.setAttribute('aria-current','true'):e.removeAttribute('aria-current')});
+}
+for(const n of ['wheel','touchmove','pointerdown','keydown'])addEventListener(n,()=>{picked=null},{passive:true});
 tabs.forEach((t,i)=>{
  t.addEventListener('click',()=>openTab(t));
  t.addEventListener('keydown',e=>{
@@ -394,7 +420,7 @@ tabs.forEach((t,i)=>{
  });
 });
 $('yr').textContent=new Date().getFullYear();
-const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;$('pct').textContent=`${h>0?Math.round(scrollY/h*100):0}/100%`};
+const onScroll=()=>{const h=document.documentElement.scrollHeight-innerHeight;$('pct').textContent=`${h>0?Math.round(scrollY/h*100):0}/100%`;mark()};
 addEventListener('scroll',onScroll,{passive:true});
 addEventListener('pointermove',e=>{$('xy').textContent=`${Math.round(e.clientX)}(X) , ${Math.round(e.clientY)}(Y)`},{passive:true});
 try{lang=localStorage.getItem('ts-lang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch(e){}
