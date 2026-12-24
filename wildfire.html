@@ -37,12 +37,13 @@ aside{position:sticky;top:10px;height:calc(100vh - 20px);overflow-y:auto;backgro
 .mqt{display:inline-flex;animation:mq 22s linear infinite}
 @keyframes mq{to{transform:translateX(-50%)}}
 .ts{flex:1;display:grid;place-items:center;font-weight:500;font-size:clamp(36px,6vh,52px);line-height:1}
-.snav{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--ink);padding:12px 0}
-.snav button{background:none;border:0;padding:4px 22px;cursor:pointer;line-height:1.5;position:relative;text-align:center;display:block;width:100%}
+/* the list always fits: rows and letters shrink with the space left. --n rows, --c letters in the longest one (set by the script) */
+.snav{flex:1 1 0;min-height:150px;container-type:size;overflow:hidden;display:flex;flex-direction:column;justify-content:center;border-bottom:1px solid var(--ink)}
+.snav button{background:none;border:0;--r:min(27px,(100cqh - 16px)/(var(--n) + .5));flex:none;height:var(--r);padding:0 13px;cursor:pointer;line-height:var(--r);font-size:min(13px,(100cqw - 28px)/(var(--c)*.615),var(--r)*.72);white-space:nowrap;position:relative;text-align:center;display:block;width:100%}
 .snav button:hover span{text-decoration:underline;text-underline-offset:3px}
 .snav button:focus-visible{outline-offset:-4px}
-.snav .back{color:var(--mut);margin-bottom:14px}
-.snav button::after{content:"";position:absolute;right:8px;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:transparent;transition:background .3s}
+.snav .back{color:var(--mut);margin-bottom:calc(var(--r)*.5)}
+.snav button::after{content:"";position:absolute;right:5px;top:calc(50% - 3px);width:6px;height:6px;border-radius:50%;background:transparent;transition:background .3s}
 .snav .on::after{background:var(--dot)}
 .meta{display:grid;grid-template-columns:80px minmax(0,1fr);border-bottom:1px solid var(--ink);flex:none}
 .meta>*{padding:4px 8px;border-bottom:1px solid var(--ink)}
@@ -401,6 +402,7 @@ function menu(){
   ?[b(L.back,false,()=>{inLog=false;menu();$('snav').querySelector('.on').focus({preventScroll:true})},'back'),
     ...heads.map(h=>b(h.querySelector(`[lang=${lang}]`).textContent,false,()=>{picked=h;h.tabIndex=-1;h.focus({preventScroll:true});h.scrollIntoView();mark()}))]
   :tabs.map(x=>b(x.textContent,x===t,()=>openTab(x))));
+ const e=[...$('snav').children];$('snav').style.setProperty('--n',e.length);$('snav').style.setProperty('--c',Math.max(...e.map(x=>x.textContent.length)));
  mark();
 }
 // orange dot on the title being read: the one just clicked or, once the reader scrolls, the last one above the upper third
