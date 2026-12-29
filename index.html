@@ -197,9 +197,10 @@ textarea.fld{resize:vertical;min-height:100px}
 @media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}.contact>div+div{border-left:0;border-top:1px solid var(--ink)}.base{min-height:0;align-items:flex-start;text-align:left;padding-top:20px}}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}#load{display:none}.home h1 .l span{transform:none}}
-@media(min-width:1001px){:root{--z:.9}.shell{zoom:var(--z)}}
+@media(min-width:1001px){:root{--z:calc(.9 * var(--k,1))}.shell{zoom:var(--z)}}
 .tgrp{color:var(--mut);font-size:12px;margin:22px 8px 6px;text-transform:uppercase;letter-spacing:.04em}.rw.tch:not(:hover):not([aria-expanded=true]){color:var(--mut)}
 </style>
+<script>/* big screens: scale the page up with the screen width, from 1920 px wide */(function(){var w=screen.width||1920;document.documentElement.style.setProperty('--k',Math.min(2,Math.max(1,w/1920)))})()</script>
 </head>
 <body>
 <div id="load" aria-hidden="true"><b id="lc">0</b></div>
