@@ -278,6 +278,10 @@ html[lang=en] #p-v1 .two [lang=es],html[lang=es] #p-v1 .two [lang=en]{display:no
 #p-live i.on{background:var(--dot)}
 .lv-top p{margin:0;max-width:none}
 .lv-mut,.lv-main figcaption,.lv-nums dt{color:var(--mut)}
+.lv-sw{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
+.lv-sw button{border:1px solid var(--ink);background:none;padding:0 12px;min-height:38px;cursor:pointer}
+.lv-sw button:hover{background:var(--hov)}
+.lv-sw button[aria-pressed=true]{background:var(--ink);color:#fff}
 .lv-msg:empty{display:none}
 .lv-msg{border:1px solid var(--ink);padding:6px 10px;width:max-content;max-width:100%!important;margin:20px 0 0}
 .lv-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:40px 0 56px}
@@ -323,7 +327,7 @@ html[lang=en] #p-v1 .two [lang=es],html[lang=es] #p-v1 .two [lang=en]{display:no
     <a class="tab" id="home" href="index.html">←</a>
     <div role="tablist" aria-label="Satellite Wildfire Detection">
     <button class="tab" type="button" role="tab" id="t-about" aria-controls="p-about" aria-selected="true">About</button>
-    <button class="tab" type="button" role="tab" id="t-live" aria-controls="p-live" aria-selected="false" tabindex="-1">Live (v1)</button>
+    <button class="tab" type="button" role="tab" id="t-live" aria-controls="p-live" aria-selected="false" tabindex="-1">Live</button>
     <button class="tab" type="button" role="tab" id="t-v1" aria-controls="p-v1" aria-selected="false" tabindex="-1">Log 22/12/2026 (v1)</button>
     </div>
    </div>
@@ -374,8 +378,8 @@ html[lang=en] #p-v1 .two [lang=es],html[lang=es] #p-v1 .two [lang=en]{display:no
 {
 const EMAIL='tomas.schweizer09@gmail.com',LINKEDIN='https://www.linkedin.com/in/tomaschweizer/',GITHUB='https://github.com/tomasschweizer09';
 const T={
-en:{lang:'en',mlang:'ES',back:'← Back',home:'Back to the main page',nav:'Sections',tabs:{about:'About',v1:'Log 22/12/2026 (v1)',live:'Live (v1)'},meta:[['Contact',[['index.html#contact','Inquiry'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Social',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Lang',null]]},
-es:{lang:'es',mlang:'EN',back:'← Volver',home:'Volver a la página principal',nav:'Secciones',tabs:{about:'Sobre el proyecto',v1:'Log 22/12/2026 (v1)',live:'En vivo (v1)'},meta:[['Contacto',[['index.html#contact','Consultas'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Redes',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Idioma',null]]}
+en:{lang:'en',mlang:'ES',back:'← Back',home:'Back to the main page',nav:'Sections',tabs:{about:'About',v1:'Log 22/12/2026 (v1)',live:'Live'},meta:[['Contact',[['index.html#contact','Inquiry'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Social',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Lang',null]]},
+es:{lang:'es',mlang:'EN',back:'← Volver',home:'Volver a la página principal',nav:'Secciones',tabs:{about:'Sobre el proyecto',v1:'Log 22/12/2026 (v1)',live:'En vivo'},meta:[['Contacto',[['index.html#contact','Consultas'],['mailto:'+EMAIL,'Email'],['cv.pdf','CV (PDF)']]],['Redes',[[LINKEDIN,'LinkedIn'],[GITHUB,'GitHub']]],['Idioma',null]]}
 };
 const $=id=>document.getElementById(id);
 let L,lang='en';
