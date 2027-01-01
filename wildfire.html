@@ -277,7 +277,9 @@ html[lang=en] #p-v1 .two [lang=es],html[lang=es] #p-v1 .two [lang=en]{display:no
 #p-live>*{max-width:none}
 #p-live i{display:inline-block;width:7px;height:7px;border-radius:50%;border:1px solid var(--dot);flex:none}
 #p-live i.on{background:var(--dot)}
+.lv-top{position:relative;padding-right:150px}
 .lv-top p{margin:0;max-width:none}
+#lv-globe{position:absolute;right:0;top:0;width:128px;aspect-ratio:1}
 .lv-mut,.lv-main figcaption,.lv-nums dt{color:var(--mut)}
 .lv-sw{display:flex;flex-wrap:wrap;gap:6px;margin:20px 0 0}
 .lv-sw button{border:1px solid var(--ink);background:none;padding:0 12px;min-height:38px;cursor:pointer}
@@ -285,36 +287,62 @@ html[lang=en] #p-v1 .two [lang=es],html[lang=es] #p-v1 .two [lang=en]{display:no
 .lv-sw button[aria-pressed=true]{background:var(--ink);color:#fff}
 .lv-msg:empty{display:none}
 .lv-msg{border:1px solid var(--ink);padding:6px 10px;width:max-content;max-width:100%!important;margin:20px 0 0}
-.lv-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:40px 0 56px}
+.lv-nums{display:grid;grid-template-columns:repeat(2,auto);justify-content:start;gap:24px clamp(24px,5cqi,80px);margin:0}
 .lv-nums:empty{display:none}
 .lv-nums dd{margin:0;font-size:38px;line-height:1.15;font-variant-numeric:tabular-nums}
 .lv-nums .hot dd{color:#c93c08}
-/* globe (overview), list, map (detail): three columns when there is room */
-.lv-main{display:grid;grid-template-columns:minmax(0,580px) clamp(250px,18cqi,360px) minmax(0,390px);justify-content:space-between;gap:56px clamp(40px,5cqi,110px);align-items:center}
+/* map, as tall as the screen allows; the two numbers; the list under them, up to the right edge. The globe is in the top right corner */
+.lv-main{display:grid;grid-template-columns:calc(clamp(390px,(100vh/var(--z,1) - 270px)*.541,640px) + clamp(40px,7cqi,120px)) minmax(0,1fr);gap:56px 0;align-items:start;margin-top:36px}
 .lv-main figure{margin:0}
 /* the list hangs from a fixed height and grows into a second row, so the globe and the map stay still */
-.lv-main{grid-template-rows:auto 1fr;row-gap:0}
-.lv-g{grid-area:1/1}.lv-m{grid-area:1/3}.lv-l{grid-area:1/2/span 2;align-self:start;margin-top:clamp(40px,14cqi,210px)}
-.lv-main canvas{display:block;width:100%}
-.lv-map{position:relative}
-#lv-dots{position:absolute;inset:0;overflow:hidden}
-#lv-dots span{position:absolute;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%}
+.lv-main{grid-template-rows:auto 1fr;row-gap:54px}
+.lv-nums{grid-area:1/2}.lv-l{grid-area:2/2}.lv-m{grid-area:1/1/span 2;margin-right:clamp(40px,7cqi,120px)!important}
+.lv-map{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.lv-map.in{touch-action:none;cursor:grab}
+.lv-map.drag,.lv-map.drag span{cursor:grabbing!important}
+.lv-m{position:relative}
+.lv-zoom{position:absolute;right:0;top:0;display:grid}
+.lv-zoom button{width:32px;height:32px;padding:0;background:#fff;border:1px solid var(--ink);font-size:18px;line-height:1;cursor:pointer}
+.lv-zoom button+button{border-top:0}
+.lv-zoom button:hover:not(:disabled){background:var(--hov)}
+.lv-zoom button:disabled{color:#bbb;cursor:default}
+.lv-map{aspect-ratio:288/532;overflow:hidden}
+.lv-map canvas{position:absolute;left:0;top:0;width:100%;height:100%;transform-origin:0 0}
+#lv-dots{position:absolute;inset:0}
+#lv-dots span{cursor:pointer;position:absolute;left:-10px;top:-10px;width:20px;height:20px;border-radius:50%}
+#lv-dots span::after{content:"";position:absolute;inset:-4px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='5' fill='%23fff'/%3E%3Ccircle cx='14' cy='14' r='3' fill='%23fff' stroke='%23ff5a1f' stroke-width='1.4'/%3E%3C/svg%3E") center/100%}
+#lv-dots .on{z-index:1}
+#lv-dots .on::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='6' fill='%23fff'/%3E%3Ccircle cx='14' cy='14' r='4' fill='%23ff5a1f' stroke='%23ff5a1f' stroke-width='0'/%3E%3C/svg%3E") center/100%}
+#lv-dots .on::before{content:"";position:absolute;inset:5px;border:1px solid #ff5a1f;border-radius:50%;animation:lv-blink 1.8s linear var(--d,0s) infinite;z-index:1}
+#lv-dots .big{z-index:2}
+#lv-dots .big::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='10' fill='%23fff' stroke='%23000' stroke-width='1.4'/%3E%3Ccircle cx='14' cy='14' r='3' fill='%23fff' stroke='%23ff5a1f' stroke-width='1.4'/%3E%3C/svg%3E") center/100%}
+#lv-dots .on.big::after{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Ccircle cx='14' cy='14' r='10' fill='%23fff' stroke='%23000' stroke-width='1.4'/%3E%3Ccircle cx='14' cy='14' r='4' fill='%23ff5a1f' stroke='%23ff5a1f' stroke-width='0'/%3E%3C/svg%3E") center/100%}
+@keyframes lv-blink{from{transform:scale(.8);opacity:.9}to{transform:scale(2.6);opacity:0}}
+@media(prefers-reduced-motion:reduce){#lv-dots .on::before{animation:none}}
 .lv-main figcaption{margin-top:16px;font-size:inherit}
 .lv-m figcaption i{margin-right:6px}
 .lv-m figcaption i+i,.lv-m figcaption i:not(.on){margin-left:14px}
+.lv-m figcaption i.cl{background:#777!important;border-color:#777!important;box-shadow:none!important}
 #lv-globe{cursor:grab;touch-action:pan-y}
 #lv-globe:active{cursor:grabbing}
-#p-live h2{font-size:15px;margin:0 0 16px}
-#p-live h2:empty{display:none}
 .lv-l ul{list-style:none;margin:0;padding:0}
-.lv-l li{display:flex;align-items:center;gap:14px;padding:6px;margin:0 -6px;font-variant-numeric:tabular-nums;white-space:nowrap}
-.lv-l li span+span{margin-left:auto;color:var(--mut)}
-.lv-l li.hov{background:var(--hov)}
+.lv-l li{margin:0 -12px;font-variant-numeric:tabular-nums}
+.lv-row{display:flex;align-items:flex-start;gap:14px;width:100%;padding:8px 12px;background:none;border:0;text-align:left;cursor:pointer}
+.lv-row i{margin-top:.5em;flex:none}
+.lv-row>span{flex:1;min-width:0}
+.lv-row b{display:block;font-weight:400}
+.lv-row em{font-style:normal;color:var(--mut)}
+.lv-l li.hov:not(:has(.lv-det)) .lv-row,.lv-l li:has(.lv-det){background:var(--hov)}
+.lv-det{padding:0 12px 14px 34px}
+.lv-det dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 24px;margin:4px 0 12px}
+.lv-det dd,.lv-det p{margin:0}
+.lv-det dt,.lv-mut{color:var(--mut)}
+.lv-det a{display:inline-block;text-decoration:underline;text-underline-offset:3px}
 .lv-more{background:none;border:0;padding:0;margin-top:16px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .lv-more+.lv-more{margin-left:20px}
 .lv-more:hover{text-decoration:none}
-@container (max-width:980px){.lv-main{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);row-gap:56px}.lv-m{grid-area:1/2}.lv-l{grid-area:2/1/auto/-1;margin-top:0;max-width:340px}}
-@container (max-width:620px){.lv-main{grid-template-columns:minmax(0,1fr);grid-template-rows:none}.lv-g,.lv-l,.lv-m{grid-area:auto}.lv-l{order:1;max-width:none}.lv-nums{grid-template-columns:repeat(2,minmax(0,1fr));margin:32px 0 40px}}
+@container (max-width:980px){.lv-main{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}.lv-m{margin-right:36px!important}#lv-globe{width:104px}.lv-top{padding-right:120px}}
+@container (max-width:620px){.lv-main{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:36px}.lv-nums{grid-area:1/1}.lv-m{grid-area:2/1;margin-right:0!important}.lv-l{grid-area:3/1}#lv-globe{width:88px}.lv-top{padding-right:100px}}
 @media(max-width:1000px){main{min-height:calc(100svh - 72px)}.panel{padding:18px 14px 50px}.tab{min-height:38px}}
 </style>
 <script>/* big screens: scale the page up with the screen width, from 1920 px wide */(function(){var w=screen.width||1920;document.documentElement.style.setProperty('--k',Math.min(2,Math.max(1,w/1920)))})()</script>
@@ -510,6 +538,7 @@ const seen=new ResizeObserver(l=>l.forEach(e=>draw(e.target)));
 document.querySelectorAll('#p-about canvas').forEach(c=>seen.observe(c));
 }
 </script>
-<script src="live.js"></script>
+<script src="places.js?v=2"></script>
+<script src="live.js?v=2"></script>
 </body>
 </html>
